@@ -40,6 +40,27 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        
+        // API Guards
+        'api' => [
+            'driver' => 'passport',
+            'provider' => 'users',
+        ],
+        
+        'admin' => [
+            'driver' => 'passport',
+            'provider' => 'admins',
+        ],
+        
+        'store' => [
+            'driver' => 'passport',
+            'provider' => 'stores',
+        ],
+        
+        'delivery' => [
+            'driver' => 'passport',
+            'provider' => 'deliveries',
+        ],
     ],
 
     /*
@@ -63,6 +84,21 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\User::class),
+        ],
+        
+        'admins' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Admin::class,
+        ],
+        
+        'stores' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Store::class,
+        ],
+        
+        'deliveries' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Delivery::class,
         ],
 
         // 'users' => [
@@ -94,6 +130,27 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+        
+        'admins' => [
+            'provider' => 'admins',
+            'table' => 'password_reset_tokens_admins',
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+        
+        'stores' => [
+            'provider' => 'stores',
+            'table' => 'password_reset_tokens_stores',
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+        
+        'deliveries' => [
+            'provider' => 'deliveries',
+            'table' => 'password_reset_tokens_deliveries',
             'expire' => 60,
             'throttle' => 60,
         ],
